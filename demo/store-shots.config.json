@@ -1,0 +1,249 @@
+{
+  "appName": "PulseNote",
+  "tagline": {
+    "en": "Speak ideas. Ship clarity.",
+    "zh-Hans": "开口即灵感，清晰即刻交付。",
+    "ja": "声から思考をクリアに。",
+    "de": "Ideen sprechen. Klarheit liefern."
+  },
+  "theme": "bento-panoramic",
+  "locales": [
+    "en",
+    "zh-Hans",
+    "ja",
+    "de"
+  ],
+  "defaultLocale": "en",
+  "targets": [
+    "app-store-6.9",
+    "google-play-phone"
+  ],
+  "outputDir": ".store-shots",
+  "capture": {
+    "baseUrl": "http://127.0.0.1:4173",
+    "outputDir": "screens",
+    "deviceScaleFactor": 3,
+    "waitMs": 150
+  },
+  "qa": {
+    "minContrastNormal": 4.5,
+    "minContrastLarge": 3,
+    "maxHeadlineLines": 3,
+    "maxSubheadlineLines": 3,
+    "minSafeMarginPx": 44,
+    "checkMissingLocales": true,
+    "checkDynamicIsland": true
+  },
+  "slides": [
+    {
+      "id": "01-capture",
+      "screen": "screens/01-capture.png",
+      "route": "/?screen=home&mode=dark",
+      "layout": "hero-bleed",
+      "headline": {
+        "en": "Speak it once. Remember forever.",
+        "zh-Hans": "轻声一说，灵感永不流失。",
+        "ja": "話すだけで、思考をそのまま記録。",
+        "de": "Einmal sprechen. Für immer klar."
+      },
+      "accentWord": {
+        "en": "forever.",
+        "zh-Hans": "永不流失。",
+        "ja": "そのまま記録。",
+        "de": "klar."
+      },
+      "socialProof": {
+        "kind": "laurel",
+        "primary": {
+          "en": "Editor's Choice",
+          "zh-Hans": "App Store 编辑推荐",
+          "ja": "App Store おすすめ",
+          "de": "Empfehlung der Redaktion"
+        },
+        "secondary": {
+          "en": "100% On-Device AI",
+          "zh-Hans": "100% 本地离线 AI",
+          "ja": "100% オンデバイス AI",
+          "de": "100% Lokale KI"
+        }
+      },
+      "storyboard": {
+        "durationSec": 4.5,
+        "transition": "zoom-in",
+        "motionCue": "Oversized iPhone rises cleanly from bottom edge; waveform pulses to voice",
+        "voiceover": {
+          "en": "Ideas vanish fast. Speak once — PulseNote captures everything locally.",
+          "zh-Hans": "灵感转瞬即逝。轻点即说，PulseNote 本地即时记录。",
+          "ja": "アイデアはすぐ消える。話せばそのままローカルに記録。",
+          "de": "Ideen verfliegen schnell. Ein Tipp genügt — PulseNote erfasst alles lokal."
+        },
+        "sfx": "Warm synth swell + subtle mic click"
+      }
+    },
+    {
+      "id": "02-summary",
+      "screen": "screens/02-summary.png",
+      "route": "/?screen=transcript&mode=light",
+      "layout": "popout-callout",
+      "headline": {
+        "en": "Action items before you finish.",
+        "zh-Hans": "话音刚落，待办已经就绪。",
+        "ja": "話し終わる前に、タスクが完成。",
+        "de": "Aufgaben fertig, noch beim Reden."
+      },
+      "accentWord": {
+        "en": "before",
+        "zh-Hans": "已经就绪。",
+        "ja": "タスクが完成。",
+        "de": "fertig,"
+      },
+      "popoutCards": [
+        {
+          "icon": "✓",
+          "title": {
+            "en": "3 Tasks Extracted",
+            "zh-Hans": "已自动提炼 3 条待办",
+            "ja": "3件のタスクを自動抽出",
+            "de": "3 Aufgaben erkannt"
+          },
+          "subtitle": {
+            "en": "Ship localized 6.9\" screenshots before Tuesday",
+            "zh-Hans": "周二前交付 6.9 英寸多语言商店截图",
+            "ja": "火曜までに6.9インチ多言語スクショを公開",
+            "de": "Lokalisierte 6,9\"-Screenshots bis Dienstag"
+          },
+          "badge": "0.2s"
+        }
+      ],
+      "storyboard": {
+        "durationSec": 4,
+        "transition": "slide-left",
+        "motionCue": "Pop-out task card lifts cleanly above bezel with crisp elevation shadow",
+        "voiceover": {
+          "en": "Every voice memo distills into crisp takeaways and ready-to-ship tasks.",
+          "zh-Hans": "每段语音自动提炼成精炼要点与可执行待办。",
+          "ja": "録音はそのまま要点と実行タスクに整理されます。",
+          "de": "Jede Notiz wird automatisch zu klaren Punkten und Aufgaben."
+        },
+        "sfx": "Crisp tick-tick checklist chimes"
+      }
+    },
+    {
+      "id": "03-focus",
+      "screen": "screens/03-focus.png",
+      "route": "/?screen=focus&mode=dark",
+      "layout": "editorial-flip",
+      "headline": {
+        "en": "Get back 2 hours every day.",
+        "zh-Hans": "每天找回 2 小时深度心流。",
+        "ja": "毎日2時間の集中を取り戻す。",
+        "de": "Hol dir täglich 2 Stunden Fokus."
+      },
+      "accentWord": {
+        "en": "2 hours",
+        "zh-Hans": "2 小时",
+        "ja": "2時間",
+        "de": "2 Stunden"
+      },
+      "socialProof": {
+        "kind": "rating",
+        "primary": {
+          "en": "4.9 · 42K+ Ratings",
+          "zh-Hans": "4.9 分 · 4.2 万+ 好评",
+          "ja": "4.9 · 4.2万件以上の評価",
+          "de": "4,9 · 42.000+ Bewertungen"
+        }
+      },
+      "storyboard": {
+        "durationSec": 4,
+        "transition": "morph",
+        "motionCue": "Top-cropped phone reveals glowing focus ring; editorial copy anchors below",
+        "voiceover": {
+          "en": "Step into deep work with soothing soundscapes and gentle daily rituals.",
+          "zh-Hans": "搭配舒缓白噪与每日仪式，轻松进入深度专注。",
+          "ja": "心地よい環境音とタイマーで、深い集中タイムへ。",
+          "de": "Tauche mit ruhigen Klangwelten mühelos in Deep Work ein."
+        },
+        "sfx": "Soft rain glass ambient fade-in"
+      }
+    },
+    {
+      "id": "04-insights",
+      "screen": "screens/04-insights.png",
+      "route": "/?screen=insights&mode=light",
+      "layout": "angled-macro",
+      "headline": {
+        "en": "Watch your focus compound.",
+        "zh-Hans": "看见每一天的专注复利。",
+        "ja": "積み上がる集中力をひと目で。",
+        "de": "Sieh deinen Fokus wachsen."
+      },
+      "accentWord": {
+        "en": "compound.",
+        "zh-Hans": "专注复利。",
+        "ja": "集中力",
+        "de": "wachsen."
+      },
+      "popoutCards": [
+        {
+          "icon": "↗",
+          "title": {
+            "en": "26.4h Deep Work",
+            "zh-Hans": "本周深度专注 26.4 小时",
+            "ja": "今週のディープワーク 26.4時間",
+            "de": "26,4 Std. Fokuszeit"
+          },
+          "subtitle": {
+            "en": "94% of voice notes shipped · 14-day streak",
+            "zh-Hans": "94% 语音灵感落地 · 连续 14 天打卡",
+            "ja": "94%の音声メモを実行 · 14日連続",
+            "de": "94 % erledigt · 14-Tage-Serie"
+          },
+          "badge": "+18%"
+        }
+      ],
+      "storyboard": {
+        "durationSec": 4,
+        "transition": "slide-left",
+        "motionCue": "Tilted iPhone sweeps across frame while macro KPI widget zooms forward",
+        "voiceover": {
+          "en": "Watch your streaks and clarity compound week after week.",
+          "zh-Hans": "每周回顾，见证专注力与产出持续复利。",
+          "ja": "週ごとの成長と集中トレンドがひと目でわかります。",
+          "de": "Beobachte, wie dein Fokus Woche für Woche wächst."
+        },
+        "sfx": "Subtle upward marimba sweep"
+      }
+    },
+    {
+      "id": "05-sync",
+      "screen": "screens/05-sync.png",
+      "route": "/?screen=sync&mode=light",
+      "layout": "panoramic-bridge",
+      "headline": {
+        "en": "Write offline. Sync everywhere.",
+        "zh-Hans": "离线创作，跨端瞬时同步。",
+        "ja": "オフライン記録、瞬時に同期。",
+        "de": "Offline denken. Überall synchron."
+      },
+      "accentWord": {
+        "en": "everywhere.",
+        "zh-Hans": "瞬时同步。",
+        "ja": "瞬時に同期。",
+        "de": "synchron."
+      },
+      "storyboard": {
+        "durationSec": 4.5,
+        "transition": "crossfade",
+        "motionCue": "Layered multi-device bridge glides in showing EN/ZH/JA/DE local sync",
+        "voiceover": {
+          "en": "Speak naturally in any language — 100% private, on-device, and ready today.",
+          "zh-Hans": "无论哪种语言，本地离线隐私守护，现在就开始体验 PulseNote。",
+          "ja": "どの言語でも完全オフライン。PulseNoteを今すぐ体験。",
+          "de": "Sprich in deiner Sprache — 100 % privat und ab sofort verfügbar."
+        },
+        "sfx": "Clean resolving chord + App Store CTA sting"
+      }
+    }
+  ]
+}

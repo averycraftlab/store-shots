@@ -1,0 +1,63 @@
+{
+  "name": "store-shots",
+  "version": "0.1.0",
+  "description": "Turn any running app into App Store & Google Play multilingual screenshot sets and preview video storyboards — editable HTML/CSS output, crisp device frames, Playwright Visual QA, CLI + Agent Skill. 100% local MIT.",
+  "license": "MIT",
+  "type": "module",
+  "author": "averycraftlab",
+  "homepage": "https://averycraftlab.github.io/store-shots/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/averycraftlab/store-shots.git"
+  },
+  "keywords": [
+    "app-store",
+    "google-play",
+    "screenshots",
+    "aso",
+    "playwright",
+    "visual-qa",
+    "storyboard",
+    "agent-skill",
+    "cli",
+    "multilingual"
+  ],
+  "bin": {
+    "store-shots": "./dist/cli.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "skills",
+    "README.md",
+    "README.zh-CN.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "demo": "node scripts/generate-showcase.mjs"
+  },
+  "dependencies": {
+    "playwright-core": "^1.51.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.0",
+    "typescript": "^5.8.2",
+    "vitest": "^3.0.8"
+  },
+  "bugs": {
+    "url": "https://github.com/averycraftlab/store-shots/issues"
+  }
+}

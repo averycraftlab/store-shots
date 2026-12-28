@@ -1,0 +1,859 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=440, initial-scale=1" />
+  <title>PulseNote — Demo App</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 440px;
+      height: 956px;
+      overflow: hidden;
+      background: #0B0E16;
+      color: #F8FAFC;
+      font-family: "Inter", "Noto Sans CJK SC", "Noto Sans CJK JP", -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app {
+      position: relative;
+      width: 440px;
+      height: 956px;
+      display: flex;
+      flex-direction: column;
+      background:
+        radial-gradient(120% 55% at 50% -10%, rgba(99, 102, 241, 0.24) 0%, rgba(11, 14, 22, 0) 68%),
+        linear-gradient(180deg, #0D111C 0%, #090C14 100%);
+      overflow: hidden;
+    }
+
+    /* iOS Status Bar positioned cleanly around Dynamic Island */
+    .status-bar {
+      height: 58px;
+      padding: 18px 28px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: #F8FAFC;
+      flex-shrink: 0;
+    }
+    .status-icons {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .signal-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 11px;
+    }
+    .signal-bars span {
+      width: 3px;
+      border-radius: 1px;
+      background: #F8FAFC;
+    }
+    .battery {
+      width: 24px;
+      height: 12px;
+      border: 1.5px solid rgba(248, 250, 252, 0.7);
+      border-radius: 3.5px;
+      padding: 1.5px;
+      display: flex;
+      align-items: center;
+      position: relative;
+    }
+    .battery::after {
+      content: "";
+      position: absolute;
+      right: -3.5px;
+      width: 2px;
+      height: 4px;
+      border-radius: 0 1px 1px 0;
+      background: rgba(248, 250, 252, 0.7);
+    }
+    .battery-fill {
+      width: 82%;
+      height: 100%;
+      background: #34D399;
+      border-radius: 1.5px;
+    }
+
+    .content {
+      flex: 1;
+      padding: 14px 22px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      overflow: hidden;
+    }
+
+    .top-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .app-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #818CF8 0%, #38BDF8 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 16px;
+      color: #090C14;
+      box-shadow: 0 6px 18px rgba(129, 140, 248, 0.35);
+    }
+    .title-lg {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+    }
+    .subtitle {
+      font-size: 13px;
+      color: #94A3B8;
+      margin-top: 2px;
+    }
+    .pill-btn {
+      padding: 7px 13px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 12px;
+      font-weight: 600;
+      color: #E2E8F0;
+    }
+    .pill-accent {
+      background: rgba(129, 140, 248, 0.18);
+      border-color: rgba(129, 140, 248, 0.38);
+      color: #C7D2FE;
+    }
+
+    .card {
+      background: rgba(20, 26, 40, 0.86);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      border-radius: 22px;
+      padding: 18px;
+    }
+    .card-glow {
+      background: linear-gradient(160deg, rgba(30, 39, 66, 0.92) 0%, rgba(16, 21, 35, 0.95) 100%);
+      border: 1px solid rgba(129, 140, 248, 0.28);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+    }
+
+    /* Waveform */
+    .wave-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      height: 64px;
+      padding: 0 6px;
+      margin: 16px 0 14px;
+    }
+    .wave-bar {
+      width: 5px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #A5B4FC 0%, #38BDF8 100%);
+    }
+
+    .rec-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .rec-live {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #FCA5A5;
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(239, 68, 68, 0.28);
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+    .rec-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #EF4444;
+    }
+    .mono {
+      font-family: "Geist Mono", "JetBrains Mono", monospace;
+    }
+
+    .note-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+    .note-item {
+      background: rgba(17, 22, 34, 0.88);
+      border: 1px solid rgba(148, 163, 184, 0.12);
+      border-radius: 18px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .note-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .note-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: #F8FAFC;
+    }
+    .note-time {
+      font-size: 11px;
+      color: #94A3B8;
+    }
+    .note-excerpt {
+      font-size: 13px;
+      line-height: 1.45;
+      color: #94A3B8;
+    }
+    .tag-row {
+      display: flex;
+      gap: 6px;
+      margin-top: 2px;
+    }
+    .tag {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(129, 140, 248, 0.14);
+      color: #C7D2FE;
+    }
+    .tag-emerald {
+      background: rgba(16, 185, 129, 0.15);
+      color: #6EE7B7;
+    }
+    .tag-sky {
+      background: rgba(56, 189, 248, 0.15);
+      color: #7DD3FC;
+    }
+
+    /* Bottom Dock */
+    .dock {
+      margin-top: auto;
+      background: rgba(15, 20, 32, 0.94);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      border-radius: 26px;
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .dock-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #64748B;
+    }
+    .dock-item.active {
+      color: #A5B4FC;
+    }
+    .mic-fab {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #6366F1 0%, #38BDF8 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 24px rgba(99, 102, 241, 0.45);
+      color: #FFFFFF;
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    /* Screen 2: Transcript & Summary */
+    .summary-bullets {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .summary-bullets li {
+      display: flex;
+      gap: 10px;
+      font-size: 13.5px;
+      line-height: 1.45;
+      color: #E2E8F0;
+    }
+    .bullet-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #818CF8;
+      margin-top: 7px;
+      flex-shrink: 0;
+    }
+    .action-item {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 11px 13px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      font-size: 13px;
+      color: #F1F5F9;
+    }
+    .chk {
+      width: 19px;
+      height: 19px;
+      border-radius: 6px;
+      border: 1.8px solid #6366F1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      color: #090C14;
+      flex-shrink: 0;
+    }
+    .chk.done {
+      background: #34D399;
+      border-color: #34D399;
+      font-weight: 800;
+    }
+    .transcript-quote {
+      font-size: 13px;
+      line-height: 1.55;
+      color: #CBD5E1;
+      padding: 12px 14px;
+      border-left: 3px solid #6366F1;
+      background: rgba(99, 102, 241, 0.08);
+      border-radius: 0 12px 12px 0;
+    }
+    .hl {
+      background: rgba(56, 189, 248, 0.22);
+      color: #E0F2FE;
+      padding: 1px 5px;
+      border-radius: 5px;
+    }
+
+    /* Screen 3: Focus Ring */
+    .ring-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 0 14px;
+    }
+    .ring-outer {
+      width: 248px;
+      height: 248px;
+      border-radius: 50%;
+      background: conic-gradient(#818CF8 0deg 262deg, rgba(148, 163, 184, 0.14) 262deg 360deg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 60px rgba(99, 102, 241, 0.24);
+    }
+    .ring-inner {
+      width: 214px;
+      height: 214px;
+      border-radius: 50%;
+      background: #0D1220;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .timer-digits {
+      font-size: 52px;
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      font-variant-numeric: tabular-nums;
+      color: #FFFFFF;
+    }
+    .timer-label {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #A5B4FC;
+    }
+    .sound-pills {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .sound-pill {
+      padding: 11px 8px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      text-align: center;
+      font-size: 12px;
+      font-weight: 600;
+      color: #CBD5E1;
+    }
+    .sound-pill.active {
+      background: rgba(99, 102, 241, 0.22);
+      border-color: rgba(129, 140, 248, 0.5);
+      color: #FFFFFF;
+    }
+
+    /* Screen 4: Weekly Insights */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .kpi-card {
+      background: rgba(20, 26, 40, 0.88);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      border-radius: 18px;
+      padding: 16px;
+    }
+    .kpi-val {
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: #FFFFFF;
+      margin: 4px 0;
+    }
+    .kpi-sub {
+      font-size: 12px;
+      color: #34D399;
+      font-weight: 600;
+    }
+    .chart-bars {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      height: 158px;
+      padding: 18px 8px 6px;
+      gap: 10px;
+    }
+    .bar-col {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      height: 100%;
+      justify-content: flex-end;
+    }
+    .bar-fill {
+      width: 100%;
+      border-radius: 10px 10px 4px 4px;
+      background: rgba(148, 163, 184, 0.24);
+    }
+    .bar-fill.peak {
+      background: linear-gradient(180deg, #818CF8 0%, #38BDF8 100%);
+      box-shadow: 0 8px 20px rgba(99, 102, 241, 0.35);
+    }
+    .bar-day {
+      font-size: 11px;
+      color: #94A3B8;
+      font-weight: 600;
+    }
+
+    /* Screen 5: Multilingual Sync */
+    .lang-card {
+      background: rgba(20, 26, 40, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.15);
+      border-radius: 18px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .lang-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #818CF8;
+    }
+    .lang-body {
+      font-size: 14px;
+      line-height: 1.48;
+      color: #F1F5F9;
+    }
+
+    /* Crisp Apple-native Light Mode (Things 3 / Copilot / Craft style) */
+    body.mode-light { background: #F7F8FA; color: #0F172A; }
+    body.mode-light .app {
+      background: linear-gradient(180deg, #FFFFFF 0%, #F4F6FA 100%);
+      color: #0F172A;
+    }
+    body.mode-light .status-bar { color: #0F172A; }
+    body.mode-light .signal-bars span { background: #0F172A; }
+    body.mode-light .battery { border-color: rgba(15, 23, 42, 0.55); }
+    body.mode-light .battery::after { background: rgba(15, 23, 42, 0.55); }
+    body.mode-light .battery-fill { background: #10B981; }
+    body.mode-light .subtitle,
+    body.mode-light .note-time,
+    body.mode-light .note-excerpt,
+    body.mode-light .bar-day { color: #64748B; }
+    body.mode-light .card {
+      background: #FFFFFF;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+    }
+    body.mode-light .card-glow {
+      background: linear-gradient(160deg, #EFF6FF 0%, #FFFFFF 100%);
+      border: 1px solid rgba(37, 99, 235, 0.18);
+      box-shadow: 0 12px 30px rgba(37, 99, 235, 0.08);
+    }
+    body.mode-light .note-item,
+    body.mode-light .kpi-card,
+    body.mode-light .lang-card {
+      background: #FFFFFF;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.04);
+    }
+    body.mode-light .note-title,
+    body.mode-light .kpi-val,
+    body.mode-light .lang-body,
+    body.mode-light .action-item,
+    body.mode-light .summary-bullets li,
+    body.mode-light .timer-digits { color: #0F172A !important; }
+    body.mode-light .card-glow div[style*="color:#E0E7FF"] { color: #1E293B !important; }
+    body.mode-light .card-glow div[style*="color:#E2E8F0"] { color: #1E293B !important; }
+    body.mode-light .card span[style*="color:#F8FAFC"],
+    body.mode-light .card span[style*="color:#CBD5E1"] { color: #0F172A !important; }
+    body.mode-light .transcript-quote {
+      background: #EFF6FF;
+      color: #1E293B;
+      border-left-color: #2563EB;
+    }
+    body.mode-light .hl { background: #DBEAFE; color: #1E40AF; }
+    body.mode-light .pill-btn {
+      background: #F1F5F9;
+      border-color: rgba(15, 23, 42, 0.08);
+      color: #334155;
+    }
+    body.mode-light .pill-accent {
+      background: #DBEAFE;
+      border-color: rgba(37, 99, 235, 0.22);
+      color: #1D4ED8;
+    }
+    body.mode-light .tag { background: #EFF6FF; color: #1D4ED8; }
+    body.mode-light .tag-emerald { background: #ECFDF5; color: #047857; }
+    body.mode-light .tag-sky { background: #F0F9FF; color: #0369A1; }
+    body.mode-light .action-item { background: #F8FAFC; border-color: rgba(15, 23, 42, 0.06); }
+    body.mode-light .wave-bar { background: linear-gradient(180deg, #3B82F6 0%, #6366F1 100%); }
+    body.mode-light .ring-inner { background: #FFFFFF; }
+    body.mode-light .timer-label { color: #2563EB; }
+    body.mode-light .sound-pill { background: #F1F5F9; border-color: transparent; color: #475569; }
+    body.mode-light .sound-pill.active { background: #2563EB; color: #FFFFFF; }
+    body.mode-light .dock {
+      background: rgba(255, 255, 255, 0.96);
+      border-color: rgba(15, 23, 42, 0.08);
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+    }
+    body.mode-light .dock-item { color: #94A3B8; }
+    body.mode-light .dock-item.active { color: #2563EB; }
+    body.mode-light .rec-live { background: #FEF2F2; border-color: #FECACA; color: #DC2626; }
+  </style>
+</head>
+<body>
+  <div class="app" id="app">
+    <div class="status-bar">
+      <span>9:41</span>
+      <div class="status-icons">
+        <div class="signal-bars">
+          <span style="height:4px"></span>
+          <span style="height:6px"></span>
+          <span style="height:9px"></span>
+          <span style="height:11px"></span>
+        </div>
+        <span style="font-size:12px">5G</span>
+        <div class="battery"><div class="battery-fill"></div></div>
+      </div>
+    </div>
+    <div class="content" id="screen-root"></div>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const screen = params.get("screen") || "home";
+    const mode = params.get("mode") || "dark";
+    if (mode === "light") document.body.classList.add("mode-light");
+    const root = document.getElementById("screen-root");
+
+    const dock = (active) => `
+      <nav class="dock">
+        <div class="dock-item ${active === 'home' ? 'active' : ''}"><span>◉</span><span>Capture</span></div>
+        <div class="dock-item ${active === 'transcript' ? 'active' : ''}"><span>≡</span><span>Notes</span></div>
+        <div class="mic-fab">●</div>
+        <div class="dock-item ${active === 'focus' ? 'active' : ''}"><span>◎</span><span>Focus</span></div>
+        <div class="dock-item ${active === 'insights' || active === 'sync' ? 'active' : ''}"><span>◈</span><span>Insights</span></div>
+      </nav>
+    `;
+
+    const screens = {
+      home: `
+        <div class="top-nav">
+          <div class="brand-row">
+            <div class="app-icon">P</div>
+            <div>
+              <div class="title-lg">PulseNote</div>
+              <div class="subtitle">Friday · 4 voice notes captured</div>
+            </div>
+          </div>
+          <div class="pill-btn pill-accent">Pro Local</div>
+        </div>
+
+        <div class="card card-glow">
+          <div class="rec-row">
+            <div class="rec-live"><span class="rec-dot"></span>Listening · On-Device</div>
+            <div class="mono" style="font-size:14px;color:#E2E8F0;font-weight:600">00:42</div>
+          </div>
+          <div class="wave-wrap">
+            ${[18,32,48,26,58,42,22,52,62,38,24,56,44,30,60,48,28,54,36,20,46,58,34,26,42,30].map(h => `<div class="wave-bar" style="height:${h}px"></div>`).join("")}
+          </div>
+          <div style="font-size:14px;line-height:1.5;color:#E0E7FF;">
+            “Ship the localized App Store set before Tuesday, keep headlines under two lines, and run contrast QA...”
+          </div>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:4px;">
+          <span style="font-size:13px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:#94A3B8;">Recent Captures</span>
+          <span style="font-size:12px;color:#818CF8;font-weight:600;">See all →</span>
+        </div>
+
+        <div class="note-list">
+          <div class="note-item">
+            <div class="note-top">
+              <span class="note-title">Q1 Launch — Store Assets</span>
+              <span class="note-time mono">10:18 · 1m 24s</span>
+            </div>
+            <div class="note-excerpt">3 action items extracted · iPhone 6.9" &amp; Play Store pack ready for review.</div>
+            <div class="tag-row">
+              <span class="tag">Launch</span>
+              <span class="tag tag-emerald">3 Tasks</span>
+            </div>
+          </div>
+
+          <div class="note-item">
+            <div class="note-top">
+              <span class="note-title">Design Critique: Typography</span>
+              <span class="note-time mono">09:05 · 2m 10s</span>
+            </div>
+            <div class="note-excerpt">Switch CJK headlines to Noto Sans SC with 1.18 line-height and zero clipping.</div>
+            <div class="tag-row">
+              <span class="tag tag-sky">Design</span>
+              <span class="tag">i18n</span>
+            </div>
+          </div>
+
+          <div class="note-item">
+            <div class="note-top">
+              <span class="note-title">Morning Walk Idea</span>
+              <span class="note-time mono">07:42 · 0m 38s</span>
+            </div>
+            <div class="note-excerpt">Auto-generate a 20-second App Preview storyboard directly from live screens.</div>
+            <div class="tag-row">
+              <span class="tag">Product</span>
+            </div>
+          </div>
+        </div>
+        ${dock("home")}
+      `,
+
+      transcript: `
+        <div class="top-nav">
+          <div>
+            <div class="title-lg">AI Summary</div>
+            <div class="subtitle">Q1 Launch — Store Assets · 1m 24s</div>
+          </div>
+          <div class="pill-btn pill-accent">99.2% Acc</div>
+        </div>
+
+        <div class="card card-glow">
+          <div style="font-size:11px;font-weight:700;letter-spacing:0.09em;text-transform:uppercase;color:#A5B4FC;">KEY TAKEAWAYS</div>
+          <ul class="summary-bullets">
+            <li><span class="bullet-dot"></span><span>Export pixel-exact <strong>1320×2868</strong> iPhone 6.9" &amp; <strong>1080×1920</strong> Google Play PNGs locally.</span></li>
+            <li><span class="bullet-dot"></span><span>Run automated WCAG AA contrast &amp; Dynamic Island safe-area checks before shipping.</span></li>
+            <li><span class="bullet-dot"></span><span>Deliver editable HTML/CSS so designers can tweak copy in seconds.</span></li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+            <span style="font-size:11px;font-weight:700;letter-spacing:0.09em;text-transform:uppercase;color:#6EE7B7;">ACTION ITEMS (2/3)</span>
+            <span class="mono" style="font-size:11px;color:#94A3B8;">AUTO-SYNCED</span>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:9px;">
+            <div class="action-item"><div class="chk done">✓</div><span>Verify EN, ZH, JA, DE typography</span></div>
+            <div class="action-item"><div class="chk done">✓</div><span>Check Dynamic Island clearance</span></div>
+            <div class="action-item"><div class="chk"></div><span>Export 5-beat preview storyboard</span></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div style="font-size:11px;font-weight:700;letter-spacing:0.09em;text-transform:uppercase;color:#94A3B8;margin-bottom:10px;">LIVE TRANSCRIPT · 00:18</div>
+          <div class="transcript-quote">
+            “Let’s keep everything <span class="hl">100% local and MIT open-source</span> — no cloud credits, just point the CLI at our running app and ship.”
+          </div>
+        </div>
+        ${dock("transcript")}
+      `,
+
+      focus: `
+        <div class="top-nav">
+          <div>
+            <div class="title-lg">Deep Focus</div>
+            <div class="subtitle">Ritual 2 of 3 · Notifications silenced</div>
+          </div>
+          <div class="pill-btn">45 min</div>
+        </div>
+
+        <div class="ring-stage">
+          <div class="ring-outer">
+            <div class="ring-inner">
+              <div class="timer-label">FLOW STATE</div>
+              <div class="timer-digits">24:18</div>
+              <div style="font-size:12px;color:#6EE7B7;font-weight:600;">● 73% complete</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div style="font-size:11px;font-weight:700;letter-spacing:0.09em;text-transform:uppercase;color:#94A3B8;margin-bottom:10px;">SOUNDSCAPE</div>
+          <div class="sound-pills">
+            <div class="sound-pill active">Rain Glass</div>
+            <div class="sound-pill">Brown Noise</div>
+            <div class="sound-pill">Soft Piano</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div style="font-size:11px;font-weight:700;letter-spacing:0.09em;text-transform:uppercase;color:#94A3B8;margin-bottom:10px;">TODAY'S RITUALS</div>
+          <div style="display:flex;flex-direction:column;gap:9px;">
+            <div class="action-item"><div class="chk done">✓</div><span>Morning voice brain-dump (10m)</span></div>
+            <div class="action-item"><div class="chk done">✓</div><span>Design system polish (45m)</span></div>
+            <div class="action-item"><div class="chk"></div><span>Release notes &amp; demo review (30m)</span></div>
+          </div>
+        </div>
+        ${dock("focus")}
+      `,
+
+      insights: `
+        <div class="top-nav">
+          <div>
+            <div class="title-lg">Weekly Clarity</div>
+            <div class="subtitle">Dec 19 – Dec 25 · Best week yet</div>
+          </div>
+          <div class="pill-btn pill-accent">14d Streak</div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div style="font-size:11px;color:#94A3B8;font-weight:600;text-transform:uppercase;">Focus Hours</div>
+            <div class="kpi-val">26.4h</div>
+            <div class="kpi-sub">↑ 18% vs last week</div>
+          </div>
+          <div class="kpi-card">
+            <div style="font-size:11px;color:#94A3B8;font-weight:600;text-transform:uppercase;">Notes → Done</div>
+            <div class="kpi-val">94%</div>
+            <div class="kpi-sub">47 tasks shipped</div>
+          </div>
+        </div>
+
+        <div class="card card-glow">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span style="font-size:13px;font-weight:600;color:#F8FAFC;">Daily Deep Work</span>
+            <span class="mono" style="font-size:12px;color:#A5B4FC;">Peak: Thu 4.8h</span>
+          </div>
+          <div class="chart-bars">
+            ${[
+              ["Mon", 54, false],
+              ["Tue", 68, false],
+              ["Wed", 62, false],
+              ["Thu", 96, true],
+              ["Fri", 82, false],
+              ["Sat", 46, false],
+              ["Sun", 58, false]
+            ].map(([d, pct, peak]) => `
+              <div class="bar-col">
+                <div class="bar-fill ${peak ? 'peak' : ''}" style="height:${pct}%"></div>
+                <span class="bar-day">${d}</span>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+
+        <div class="card">
+          <div style="font-size:11px;font-weight:700;letter-spacing:0.09em;text-transform:uppercase;color:#94A3B8;margin-bottom:10px;">TOP VOICE THEMES</div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <span class="tag">Product Craft · 42%</span>
+            <span class="tag tag-sky">Engineering · 31%</span>
+            <span class="tag tag-emerald">Writing · 27%</span>
+          </div>
+        </div>
+        ${dock("insights")}
+      `,
+
+      sync: `
+        <div class="top-nav">
+          <div>
+            <div class="title-lg">Global Sync</div>
+            <div class="subtitle">4 languages · Instant local translation</div>
+          </div>
+          <div class="pill-btn pill-accent">Encrypted</div>
+        </div>
+
+        <div class="lang-card" style="border-color:rgba(129,140,248,0.4);">
+          <div class="lang-head"><span>ENGLISH · EN</span><span style="color:#34D399;">SOURCE</span></div>
+          <div class="lang-body">Capture every thought before it fades — turn voice memos into structured action items in seconds.</div>
+        </div>
+
+        <div class="lang-card">
+          <div class="lang-head"><span>简体中文 · ZH-HANS</span><span>0.2s</span></div>
+          <div class="lang-body">在灵感消逝前即刻记录——几秒内把语音备忘变成清晰可执行的工作清单。</div>
+        </div>
+
+        <div class="lang-card">
+          <div class="lang-head"><span>日本語 · JA</span><span>0.2s</span></div>
+          <div class="lang-body">ひらめきを逃さず瞬時に記録。音声メモを数秒で整理されたアクションリストへ。</div>
+        </div>
+
+        <div class="lang-card">
+          <div class="lang-head"><span>DEUTSCH · DE</span><span>0.3s</span></div>
+          <div class="lang-body">Jeden Gedanken sofort festhalten — Sprachnotizen in Sekunden in klare Aufgaben verwandeln.</div>
+        </div>
+
+        <div class="card" style="display:flex;justify-content:space-between;align-items:center;padding:13px 16px;">
+          <span style="font-size:13px;color:#CBD5E1;font-weight:500;">On-device Whisper Engine</span>
+          <span class="tag tag-emerald">100% Offline</span>
+        </div>
+        ${dock("sync")}
+      `
+    };
+
+    root.innerHTML = screens[screen] || screens.home;
+  </script>
+</body>
+</html>

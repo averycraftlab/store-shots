@@ -1,0 +1,592 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>store-shots — App Store & Google Play Screenshot Studio + Visual QA</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #07090F;
+      --surface: #0E1320;
+      --surface-2: #141B2D;
+      --border: rgba(148, 163, 184, 0.16);
+      --text: #F8FAFC;
+      --muted: #94A3B8;
+      --accent: #818CF8;
+      --emerald: #34D399;
+      --font-sans: "Inter", "Noto Sans CJK SC", "Noto Sans CJK JP", system-ui, sans-serif;
+      --font-mono: "Geist Mono", "JetBrains Mono", ui-monospace, monospace;
+    }
+    body {
+      background:
+        radial-gradient(80% 45% at 50% -8%, rgba(99, 102, 241, 0.22) 0%, rgba(7, 9, 15, 0) 68%),
+        var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+    .container {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 28px 32px 56px;
+    }
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 32px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .logo {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #6366F1 0%, #38BDF8 100%);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-mono);
+      font-weight: 800;
+      font-size: 14px;
+      color: #07090F;
+    }
+    .brand-name {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .badge-row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+    .chip {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      color: #CBD5E1;
+    }
+    .chip-green {
+      background: rgba(16, 185, 129, 0.14);
+      border-color: rgba(52, 211, 153, 0.3);
+      color: #6EE7B7;
+    }
+    .hero {
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 32px;
+      align-items: end;
+      margin-bottom: 28px;
+    }
+    h1 {
+      font-size: 46px;
+      font-weight: 750;
+      letter-spacing: -0.035em;
+      line-height: 1.08;
+      margin-bottom: 14px;
+    }
+    h1 span {
+      background: linear-gradient(90deg, #A5B4FC 0%, #38BDF8 55%, #34D399 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .lead {
+      font-size: 16px;
+      line-height: 1.55;
+      color: #CBD5E1;
+      max-width: 640px;
+    }
+    .install-box {
+      background: #0B101B;
+      border: 1px solid rgba(129, 140, 248, 0.28);
+      border-radius: 16px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .install-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #818CF8;
+      display: flex;
+      justify-content: space-between;
+    }
+    .install-cmd {
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+      color: #F8FAFC;
+      background: rgba(255, 255, 255, 0.04);
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .copy-btn {
+      background: rgba(129, 140, 248, 0.18);
+      color: #C7D2FE;
+      border: 1px solid rgba(129, 140, 248, 0.35);
+      border-radius: 7px;
+      padding: 4px 10px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      cursor: pointer;
+    }
+
+    /* Studio Controls Bar */
+    .toolbar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 10px 14px;
+      display: flex;
+      flex-wrap: nowrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+    .ctrl-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .ctrl-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #64748B;
+      margin-right: 2px;
+    }
+    .seg {
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 3px;
+    }
+    .seg button { white-space: nowrap; flex-shrink: 0;
+      background: transparent;
+      border: 0;
+      color: #94A3B8;
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .seg button.active {
+      background: #6366F1;
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(99, 102, 241, 0.35);
+    }
+    .qa-toggle {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(52, 211, 153, 0.36);
+      color: #6EE7B7;
+      padding: 7px 14px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 650;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .qa-toggle.off {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: var(--border);
+      color: #94A3B8;
+    }
+
+    /* Interactive Stage */
+    .stage-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 18px;
+      margin-bottom: 26px;
+    }
+    .slide-card {
+      position: relative;
+      border-radius: 22px;
+      overflow: hidden;
+      aspect-ratio: 1320 / 2868;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px 16px 0;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.35);
+      transition: transform 0.2s ease;
+    }
+    .slide-card.target-play {
+      aspect-ratio: 1080 / 1920;
+      padding: 16px 14px 0;
+    }
+    .slide-card.target-play .sc-phone {
+      aspect-ratio: 720 / 1528;
+    }
+    .slide-card:hover {
+      transform: translateY(-4px);
+    }
+
+    /* Themes inside interactive preview */
+    .t-obsidian-glow {
+      background: radial-gradient(95% 65% at 50% -10%, rgba(99, 102, 241, 0.36), rgba(9, 11, 16, 0) 70%), linear-gradient(180deg, #0B0E17 0%, #07090D 100%);
+      color: #F8FAFC;
+    }
+    .t-editorial-light {
+      background: radial-gradient(120% 80% at 50% 0%, #FFFDF8 0%, #F5EFE3 54%, #E6D7BC 100%);
+      color: #181512;
+    }
+    .t-cobalt-studio {
+      background: radial-gradient(110% 70% at 50% -10%, #60A5FA 0%, #3B82F6 40%, #1D4ED8 100%);
+      color: #FFFFFF;
+    }
+    .t-bento-panoramic {
+      background: radial-gradient(110% 70% at 50% 0%, #F7FAFF 0%, #E4EEFF 52%, #C7DCFF 100%);
+      color: #0A1324;
+    }
+
+    .sc-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 8px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 9px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+      opacity: 0.9;
+    }
+    .t-obsidian-glow .sc-eyebrow { background: rgba(129, 140, 248, 0.18); color: #C7D2FE; }
+    .t-editorial-light .sc-eyebrow { background: rgba(107, 86, 62, 0.10); color: #6B563E; }
+    .t-cobalt-studio .sc-eyebrow { background: rgba(255, 255, 255, 0.16); color: #FFFFFF; }
+    .t-bento-panoramic .sc-eyebrow { background: rgba(13, 148, 136, 0.12); color: #0F766E; }
+
+    .sc-headline {
+      text-align: center;
+      font-size: 16.5px;
+      font-weight: 750;
+      line-height: 1.16;
+      letter-spacing: -0.025em;
+      margin-bottom: 6px;
+      min-height: 38px;
+    }
+    .t-editorial-light .sc-headline {
+      font-family: "Instrument Serif", "Noto Serif CJK SC", "Noto Serif CJK JP", Georgia, serif;
+      font-weight: 400;
+      font-size: 19px;
+    }
+    .sc-sub {
+      text-align: center;
+      font-size: 9.5px;
+      line-height: 1.38;
+      opacity: 0.78;
+      margin-bottom: 14px;
+      min-height: 26px;
+    }
+
+    .sc-phone {
+      position: relative;
+      width: 86%;
+      flex: none;
+      align-self: center;
+      height: auto;
+      aspect-ratio: 776 / 1630;
+      border-radius: 28px;
+      padding: 3.2%;
+      background: linear-gradient(145deg, #3A3D45, #14171F);
+      box-shadow: 0 -4px 28px rgba(0, 0, 0, 0.35);
+      overflow: hidden;
+    }
+    .t-editorial-light .sc-phone,
+    .t-cobalt-studio .sc-phone {
+      background: linear-gradient(145deg, #DDD7CE, #9C958B);
+    }
+    .sc-island {
+      position: absolute;
+      top: 11px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 44px;
+      height: 12px;
+      border-radius: 999px;
+      background: #050507;
+      z-index: 4;
+    }
+    .sc-phone img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      border-radius: 22px;
+      display: block;
+    }
+
+    /* Visual QA Overlay inside cards */
+    .qa-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      display: none;
+      z-index: 10;
+    }
+    .qa-on .qa-overlay {
+      display: block;
+    }
+    .qa-safe-box {
+      position: absolute;
+      inset: 12px 10px 10px;
+      border: 1.5px dashed rgba(52, 211, 153, 0.85);
+      border-radius: 14px;
+    }
+
+    /* Feature pillars */
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .pillar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+    }
+    .pillar h3 {
+      font-size: 14.5px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: #F8FAFC;
+    }
+    .pillar p {
+      font-size: 13px;
+      line-height: 1.5;
+      color: #94A3B8;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="nav">
+      <div class="brand">
+        <div class="logo">SS</div>
+        <div>
+          <div class="brand-name">store-shots</div>
+          <div style="font-size:12px;color:#94A3B8;">App Store &amp; Google Play Screenshot Studio + Visual QA</div>
+        </div>
+      </div>
+      <div class="badge-row">
+        <span class="chip chip-green">100% Local · MIT</span>
+        <span class="chip">Zero Accounts / Credits</span>
+        <span class="chip">CLI + Agent Skill</span>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div>
+        <h1>Ship <span>App Store &amp; Play</span> screenshots directly from your running app.</h1>
+        <p class="lead">
+          Capture live screens via Playwright, generate an editable HTML/CSS studio project across 4 themes &amp; 6 locales, verify contrast/overflow/Dynamic Island automatically, and export pixel-exact PNGs + preview video storyboards.
+        </p>
+      </div>
+      <div class="install-box">
+        <div class="install-label">
+          <span>ONE-LINE CLI + AGENT SKILL</span>
+          <span>100% TEMPLATES READY</span>
+        </div>
+        <div class="install-cmd">
+          <code>npx store-shots init &amp;&amp; npx store-shots qa</code>
+          <button class="copy-btn" id="copy-btn">Copy</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="toolbar">
+      <div class="ctrl-group">
+        <span class="ctrl-label">Theme</span>
+        <div class="seg" id="theme-seg">
+          <button data-theme="bento-panoramic" class="active">Titanium Ice</button>
+          <button data-theme="editorial-light">Sunlit Editorial</button>
+          <button data-theme="cobalt-studio">Vivid Cobalt</button>
+          <button data-theme="obsidian-glow">Midnight Aurora</button>
+        </div>
+      </div>
+
+      <div class="ctrl-group">
+        <span class="ctrl-label">Locale</span>
+        <div class="seg" id="locale-seg">
+          <button data-locale="en" class="active">EN</button>
+          <button data-locale="zh-Hans">简体中文</button>
+          <button data-locale="ja">日本語</button>
+          <button data-locale="de">Deutsch</button>
+        </div>
+      </div>
+
+      <div class="ctrl-group">
+        <span class="ctrl-label">Target</span>
+        <div class="seg" id="target-seg">
+          <button data-target="iphone" class="active">iPhone 6.9"</button>
+          <button data-target="play">Google Play</button>
+        </div>
+      </div>
+
+      <button class="qa-toggle off" id="qa-toggle">Safe-Area Guides: OFF</button>
+    </section>
+
+    <main class="stage-grid qa-on" id="stage"></main>
+
+    <section class="pillars">
+      <div class="pillar">
+        <h3>Editable HTML/CSS Output</h3>
+        <p>Every slide compiles to clean, standalone HTML &amp; CSS tokens. Tweak typography or layout in seconds and re-export PNGs.</p>
+      </div>
+      <div class="pillar">
+        <h3>Playwright Visual QA Gate</h3>
+        <p>Real headless-browser checks for text clipping, WCAG AA contrast, safe-area margins, Dynamic Island clearance, and missing translations.</p>
+      </div>
+      <div class="pillar">
+        <h3>Multilingual Typography</h3>
+        <p>Automatic optical scaling, CJK line-height tuning, German compound-word safety, and RTL support out of the box.</p>
+      </div>
+      <div class="pillar">
+        <h3>Preview Video Storyboard</h3>
+        <p>Generates a 5-beat App Preview / Play Promo storyboard with durations, transitions, motion cues, and localized voiceover scripts.</p>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const SLIDES = [
+      {
+        screen: "./screens/01-capture.png",
+        contrast: { "obsidian-glow": "18.8:1", "editorial-light": "16.9:1", "cobalt-studio": "9.7:1", "bento-panoramic": "15.8:1" },
+        copy: {
+          en: ["VOICE CAPTURE", "Speak it once. Remember forever.", "Whisper-fast voice capture into structured clarity."],
+          "zh-Hans": ["本地语音速记", "灵感闪现瞬间，一键留住", "轻声一说，几秒内整理成清晰结构。"],
+          ja: ["音声キャプチャ", "ひらめきを逃さず、瞬時に記録", "ささやくだけで明快な構成へ自動整理。"],
+          de: ["SPRACHAUFNAHME", "Jeden Gedanken sofort festhalten", "Sprachnotizen in Sekunden klar strukturiert."]
+        }
+      },
+      {
+        screen: "./screens/02-summary.png",
+        contrast: { "obsidian-glow": "18.8:1", "editorial-light": "16.9:1", "cobalt-studio": "9.7:1", "bento-panoramic": "15.8:1" },
+        copy: {
+          en: ["AI DISTILLATION", "Action items before you finish.", "Key takeaways and checkable tasks extracted automatically."],
+          "zh-Hans": ["AI 自动提炼", "说完即成待办，要点一目了然", "自动提炼核心结论与可勾选行动项。"],
+          ja: ["AI 要約抽出", "話すだけで要点とタスクへ", "重要な結論とチェック可能なタスクを整理。"],
+          de: ["KI-EXTRAKTION", "Von Sprache zu klaren Aufgaben", "Kernaussagen und Aufgaben automatisch erstellt."]
+        }
+      },
+      {
+        screen: "./screens/03-focus.png",
+        contrast: { "obsidian-glow": "18.8:1", "editorial-light": "16.9:1", "cobalt-studio": "9.7:1", "bento-panoramic": "15.8:1" },
+        copy: {
+          en: ["DEEP FOCUS", "Get back 2 hours every day.", "Ambient soundscapes and focus rings built for makers."],
+          "zh-Hans": ["沉浸专注仪式", "沉浸声景与计时，守护心流时刻", "雨声白噪与专注光环，进入深度创作。"],
+          ja: ["ディープフォーカス", "穏やかな儀式で集中を守る", "環境音とフォーカスリングで深い没入へ。"],
+          de: ["TIEFENFOKUS", "Schütze deinen Fokus mit Ritualen", "Klangwelten und Fokus-Ringe für Deep Work."]
+        }
+      },
+      {
+        screen: "./screens/04-insights.png",
+        contrast: { "obsidian-glow": "18.8:1", "editorial-light": "16.9:1", "cobalt-studio": "9.7:1", "bento-panoramic": "15.8:1" },
+        copy: {
+          en: ["WEEKLY CLARITY", "Watch your focus compound.", "Track streaks, deep-work hours, and shipped notes."],
+          "zh-Hans": ["每周专注趋势", "看见每一天的专注复利", "连续打卡、深度工时与完成率自动可视化。"],
+          ja: ["週次インサイト", "積み上がる集中力を可視化", "連続記録や集中時間をひと目で把握。"],
+          de: ["WOCHENBERICHT", "Sieh deinen Fokus täglich wachsen", "Streaks, Fokusstunden und Abschlussraten."]
+        }
+      },
+      {
+        screen: "./screens/05-sync.png",
+        contrast: { "obsidian-glow": "18.8:1", "editorial-light": "16.9:1", "cobalt-studio": "9.7:1", "bento-panoramic": "15.8:1" },
+        copy: {
+          en: ["MULTILINGUAL", "Write offline. Sync everywhere.", "Instant offline transcription across EN, ZH, JA & DE."],
+          "zh-Hans": ["多语种本地同步", "跨语种自由记录，隐私完全归你", "离线支持中英日德多语转写，零云端锁定。"],
+          ja: ["多言語・ローカル", "どの言語でも、完全にプライベート", "英語・中国語・日本語・ドイツ語を高速処理。"],
+          de: ["MEHRSPRACHIG", "In jeder Sprache, 100% privat", "Offline-Transkription für EN, ZH, JA & DE."]
+        }
+      }
+    ];
+
+    let state = { theme: "bento-panoramic", locale: "en", target: "iphone", qa: false };
+
+    function render() {
+      const stage = document.getElementById("stage");
+      stage.className = "stage-grid " + (state.qa ? "qa-on" : "");
+      stage.innerHTML = SLIDES.map((s) => {
+        const [, headline] = s.copy[state.locale];
+        return `
+          <article class="slide-card t-${state.theme} ${state.target === 'play' ? 'target-play' : ''}">
+            <div class="qa-overlay">
+              <div class="qa-safe-box"></div>
+            </div>
+            <h2 class="sc-headline">${headline}</h2>
+            <div class="sc-phone">
+              ${state.target === 'iphone' ? '<div class="sc-island"></div>' : ''}
+              <img src="${s.screen}" alt="${headline}" />
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    document.getElementById("theme-seg").addEventListener("click", (e) => {
+      if (e.target.tagName !== "BUTTON") return;
+      state.theme = e.target.dataset.theme;
+      e.currentTarget.querySelectorAll("button").forEach(b => b.classList.toggle("active", b === e.target));
+      render();
+    });
+
+    document.getElementById("locale-seg").addEventListener("click", (e) => {
+      if (e.target.tagName !== "BUTTON") return;
+      state.locale = e.target.dataset.locale;
+      e.currentTarget.querySelectorAll("button").forEach(b => b.classList.toggle("active", b === e.target));
+      render();
+    });
+
+    document.getElementById("target-seg").addEventListener("click", (e) => {
+      if (e.target.tagName !== "BUTTON") return;
+      state.target = e.target.dataset.target;
+      e.currentTarget.querySelectorAll("button").forEach(b => b.classList.toggle("active", b === e.target));
+      render();
+    });
+
+    document.getElementById("qa-toggle").addEventListener("click", (e) => {
+      state.qa = !state.qa;
+      e.currentTarget.textContent = state.qa ? "✓ Safe-Area Guides: ON" : "Safe-Area Guides: OFF";
+      e.currentTarget.classList.toggle("off", !state.qa);
+      render();
+    });
+
+    document.getElementById("copy-btn").addEventListener("click", (e) => {
+      navigator.clipboard?.writeText("npx store-shots init && npx store-shots qa").catch(() => {});
+      e.currentTarget.textContent = "Copied!";
+      setTimeout(() => { e.currentTarget.textContent = "Copy"; }, 1200);
+    });
+
+    render();
+  </script>
+</body>
+</html>
