@@ -17,29 +17,29 @@ Use `store-shots` whenever the user wants to generate, localize, QA, or export A
 
 1. **Scaffold config** (if `store-shots.config.json` does not exist):
    ```bash
-   npx store-shots init --name "MyApp"
+   npx -y github:averycraftlab/store-shots init --name "MyApp"
    ```
 2. **Capture live running app screens** (optional if PNGs already exist in `screens/`):
    ```bash
-   npx store-shots capture --url http://127.0.0.1:4173
+   npx -y github:averycraftlab/store-shots capture --url http://127.0.0.1:4173
    ```
 3. **Build editable HTML/CSS studio project**:
    ```bash
-   npx store-shots build --theme obsidian-glow --locale en,zh-Hans,ja,de
+   npx -y github:averycraftlab/store-shots build --theme obsidian-glow --locale en,zh-Hans,ja,de
    ```
 4. **Run Automated Visual QA** (exits non-zero if any slide fails):
    ```bash
-   npx store-shots qa
+   npx -y github:averycraftlab/store-shots qa
    ```
    Inspect `.store-shots/qa/qa-report.json`. Fix any flagged overflow, contrast, safe-area, or missing translation issues before exporting.
 5. **Export pixel-exact PNGs**:
    ```bash
-   npx store-shots export
+   npx -y github:averycraftlab/store-shots export
    ```
    Outputs App Store & Google Play PNGs to `.store-shots/exports/<target>/<locale>/<slide>.png`.
 6. **Generate App Preview / Play Promo Video Storyboard**:
    ```bash
-   npx store-shots storyboard --locale en
+   npx -y github:averycraftlab/store-shots storyboard --locale en
    ```
 
 ## Available Presets

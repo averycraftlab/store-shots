@@ -38,21 +38,21 @@
 ## 快速开始
 
 ```bash
-# 1. 一键初始化配置
-npx store-shots init --name "PulseNote"
+# 1. 从本 GitHub 仓库运行 CLI
+npx -y github:averycraftlab/store-shots init --name "PulseNote"
 
 # 2. 从正在运行的 App 自动抓屏（也可直接把截图放进 screens/ 目录）
-npx store-shots capture --url http://127.0.0.1:4173
+npx -y github:averycraftlab/store-shots capture --url http://127.0.0.1:4173
 
 # 3. 生成可编辑 HTML/CSS 工程并运行自动视觉质检
-npx store-shots build
-npx store-shots qa
+npx -y github:averycraftlab/store-shots build
+npx -y github:averycraftlab/store-shots qa
 
 # 4. 导出像素级 App Store / Google Play 高清 PNG
-npx store-shots export
+npx -y github:averycraftlab/store-shots export
 
 # 5. 生成预览视频分镜（HTML 联系表 + JSON 脚本）
-npx store-shots storyboard --locale zh-Hans
+npx -y github:averycraftlab/store-shots storyboard --locale zh-Hans
 ```
 
 ---
