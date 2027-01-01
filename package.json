@@ -45,9 +45,11 @@
   },
   "scripts": {
     "build": "tsc -p tsconfig.json",
+    "pretest": "npm run build",
     "test": "vitest run",
     "test:watch": "vitest",
-    "demo": "node scripts/generate-showcase.mjs"
+    "demo": "node scripts/generate-showcase.mjs",
+    "prepare": "npm run build"
   },
   "dependencies": {
     "playwright-core": "^1.51.0"

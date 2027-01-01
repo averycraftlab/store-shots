@@ -38,21 +38,21 @@ Most App Store screenshot tools lock you inside drag-and-drop web editors, charg
 ## Quick Start
 
 ```bash
-# 1. Install or run via npx
-npx store-shots init --name "PulseNote"
+# 1. Run the CLI from this GitHub repository
+npx -y github:averycraftlab/store-shots init --name "PulseNote"
 
 # 2. Capture live screens from your running app (optional — or drop PNGs into screens/)
-npx store-shots capture --url http://127.0.0.1:4173
+npx -y github:averycraftlab/store-shots capture --url http://127.0.0.1:4173
 
 # 3. Build editable HTML/CSS studio + run Automated Visual QA
-npx store-shots build
-npx store-shots qa
+npx -y github:averycraftlab/store-shots build
+npx -y github:averycraftlab/store-shots qa
 
 # 4. Export pixel-accurate App Store & Google Play PNGs
-npx store-shots export
+npx -y github:averycraftlab/store-shots export
 
 # 5. Generate App Preview video storyboard (HTML + JSON script)
-npx store-shots storyboard --locale en
+npx -y github:averycraftlab/store-shots storyboard --locale en
 ```
 
 ### Install as an Agent Skill

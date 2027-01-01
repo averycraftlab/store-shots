@@ -197,12 +197,13 @@ try {
     font-size: 14px; color: #94A3B8; letter-spacing: 0.04em;
   }
   .footer {
-    display: flex; justify-content: space-between; align-items: center;
+    display: flex; justify-content: space-between; align-items: flex-start;
+    gap: 24px; flex-wrap: wrap;
     padding-top: 18px; border-top: 1px solid rgba(148,163,184,0.14);
     font-family: "Geist Mono", "JetBrains Mono", monospace;
-    font-size: 15px; color: #94A3B8;
+    font-size: 14px; color: #94A3B8;
   }
-  .footer strong { color: #F8FAFC; }
+  .footer strong { color: #F8FAFC; overflow-wrap: anywhere; }
 </style>
 </head>
 <body>
@@ -229,7 +230,7 @@ try {
   </main>
 
   <footer class="footer">
-    <div><strong>$ npx store-shots capture &amp;&amp; npx store-shots qa &amp;&amp; npx store-shots export</strong></div>
+    <div><strong>$ npx -y github:averycraftlab/store-shots capture &amp;&amp; npx -y github:averycraftlab/store-shots qa &amp;&amp; npx -y github:averycraftlab/store-shots export</strong></div>
     <div>App Store 6.9" (1320×2868) · iPad Pro 13" · Google Play (1080×1920) · Preview Storyboard</div>
   </footer>
 </body>
@@ -448,6 +449,7 @@ try {
     margin-top: auto; background: #05070C; border: 1px solid rgba(148,163,184,0.18);
     border-radius: 16px; padding: 18px 20px;
     font-family: "Geist Mono", monospace; font-size: 13.5px; line-height: 1.65; color: #CBD5E1;
+    overflow-wrap: anywhere;
   }
   .terminal .g { color: #34D399; font-weight: 700; }
   .terminal .b { color: #818CF8; }
@@ -539,7 +541,7 @@ try {
       </div>
 
       <div class="terminal">
-        <div><span class="b">$</span> npx store-shots qa --config demo/store-shots.config.json</div>
+        <div><span class="b">$</span> npx -y github:averycraftlab/store-shots qa --config demo/store-shots.config.json</div>
         <div><span class="g">✓</span> Audited ${totalCount} slides across app-store-6.9 &amp; google-play-phone</div>
         <div><span class="g">✓</span> Passed: ${passCount}  |  Warnings: ${report.warnings}  |  Failed: ${report.failed}  |  Exit code: 0</div>
       </div>
