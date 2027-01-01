@@ -141,9 +141,10 @@
       flex: 1;
       min-width: 0;
       line-height: 1.5;
-      overflow-wrap: anywhere;
-      word-break: break-word;
+      overflow-x: auto;
+      white-space: nowrap;
     }
+    .nowrap { white-space: nowrap; }
     .copy-btn {
       background: rgba(129, 140, 248, 0.18);
       color: #C7D2FE;
@@ -393,6 +394,41 @@
       line-height: 1.5;
       color: #94A3B8;
     }
+
+    @media (max-width: 900px) {
+      .container { padding: 20px 16px 40px; }
+      .nav, .hero, .toolbar {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .nav { gap: 14px; }
+      .badge-row { flex-wrap: wrap; }
+      .hero { gap: 20px; }
+      h1 { font-size: 34px; }
+      .install-label { flex-wrap: wrap; gap: 6px; }
+      .toolbar { flex-wrap: wrap; }
+      .ctrl-group {
+        width: 100%;
+        flex-wrap: wrap;
+      }
+      .seg {
+        flex-wrap: wrap;
+        max-width: 100%;
+      }
+      .qa-toggle { margin-left: 0; align-self: flex-start; }
+      .stage-grid { grid-template-columns: 1fr; }
+      .pillars { grid-template-columns: 1fr; }
+      .install-cmd {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .install-cmd code {
+        white-space: normal;
+        overflow-x: visible;
+      }
+      .copy-btn { align-self: flex-end; }
+    }
   </style>
 </head>
 <body>
@@ -425,7 +461,7 @@
           <span>100% TEMPLATES READY</span>
         </div>
         <div class="install-cmd">
-          <code>npx -y github:averycraftlab/store-shots init &amp;&amp; npx -y github:averycraftlab/store-shots qa</code>
+          <code>npx -y github:averycraftlab/<wbr><span class="nowrap">store-shots</span> init</code>
           <button class="copy-btn" id="copy-btn">Copy</button>
         </div>
       </div>
@@ -590,10 +626,11 @@
     });
 
     document.getElementById("copy-btn").addEventListener("click", (e) => {
+      const button = e.currentTarget;
       const command = document.querySelector(".install-cmd code")?.textContent?.trim() ?? "";
       navigator.clipboard?.writeText(command).catch(() => {});
-      e.currentTarget.textContent = "Copied!";
-      setTimeout(() => { e.currentTarget.textContent = "Copy"; }, 1200);
+      button.textContent = "Copied!";
+      setTimeout(() => { button.textContent = "Copy"; }, 1200);
     });
 
     render();
